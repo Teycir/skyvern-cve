@@ -1,0 +1,21 @@
+# Runtime proof — SKY-CDP-01
+# 2026-12-12, audit host Linux 6.14.0-37-generic x86_64
+# python3 pocs/repro_bind_auth.py ~/Repos/skyvern-audit
+# venv: Python 3.12, aiohttp 3.14.5, httpx 0.29.0, structlog (module imports only)
+# The module under test is the unmodified skyvern/cli/core/unified_server.py from 8527dea.
+# Chrome is a stand-in aiohttp server on 127.0.0.1:19223 that echoes CDP text frames.
+
+LAN address used as the attacker: 192.168.1.106
+started real UnifiedServer on port 19222 with api_key=None
+PASS 1: TCP connect to 192.168.1.106:19222 succeeded (socket is not loopback-only)
+PASS 2: GET /json/list -> 200 with no x-api-key, 1 target(s)
+        attacker gets: ws://192.168.1.106:19222/devtools/page/SKY-CDP-01-PAGE
+2026-12-12 23:59:15 [info     ] CDP WebSocket connection request chrome_ws_url=ws://127.0.0.1:19223/devtools/page/SKY-CDP-01-PAGE client_host=192.168.1.106:19222 path=page/SKY-CDP-01-PAGE
+2026-12-12 23:59:15 [info     ] CDP WebSocket connected to Chrome path=page/SKY-CDP-01-PAGE
+PASS 3: /devtools WebSocket upgraded and relayed the CDP message, no auth
+2026-12-12 23:59:15 [warning  ] Unauthorized request: invalid or missing API key method=GET path=/json/list remote=192.168.1.106
+PASS 4: control — with api_key set, the same request gets 401
+        (with the key: 200)
+2026-12-13 00:01:03 [info     ] CDP WebSocket connection closed normally path=page/SKY-CDP-01-PAGE
+RESULT: 0 failure(s)
+RUNTIME PROOF: the real module serves CDP on the LAN with no credential

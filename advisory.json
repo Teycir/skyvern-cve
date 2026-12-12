@@ -5,14 +5,19 @@
   "source_of_truth": "This pack's own files. Null means not recorded here; never infer or invent values.",
   "title": "skyvern browser serve: CDP proxy bound to 0.0.0.0 with optional auth (SKY-CDP-01)",
   "product": {
-    "name": "Skyvern-AI/skyvern — CLI `skyvern browser serve`",
+    "name": "Skyvern-AI/skyvern \u2014 CLI `skyvern browser serve`",
     "upstream": "https://github.com/Skyvern-AI/skyvern",
     "path": "skyvern/cli/core/unified_server.py"
   },
   "summary": "`skyvern browser serve` binds an HTTP/WebSocket Chrome DevTools Protocol proxy to 0.0.0.0:9222. The x-api-key check runs only when --api-key was given, and the CLI prints http://127.0.0.1:9222. A host on the same network can list targets and open /devtools/... with no credential, then read cookies and drive signed-in sessions; --use-local-profile copies the user's cookies and saved passwords in. The proxy also has no Host or Origin check, so DNS rebinding reaches it from a web page.",
   "affected": "skyvern main @ 8527dea (2026-12-12); earlier releases shipping cli/core/unified_server.py not checked tag by tag",
   "fix_status": "No fix recorded as of 2026-12-12.",
-  "cwe": ["CWE-1327", "CWE-306", "CWE-346", "CWE-942"],
+  "cwe": [
+    "CWE-1327",
+    "CWE-306",
+    "CWE-346",
+    "CWE-942"
+  ],
   "findings": [
     {
       "id": "SKY-CDP-01",
@@ -21,9 +26,14 @@
       "cvss_version": "3.1",
       "cvss_score": 8.8,
       "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "cwe": ["CWE-1327", "CWE-306", "CWE-346", "CWE-942"],
+      "cwe": [
+        "CWE-1327",
+        "CWE-306",
+        "CWE-346",
+        "CWE-942"
+      ],
       "cve": null,
-      "status": "Confirmed in source; not yet reported",
+      "status": "Confirmed in source and reproduced at module level; not yet reported",
       "note": "9.6 if the DNS-rebinding path counts as AV:N with UI:R. Static finding; server not started."
     }
   ],
@@ -34,19 +44,35 @@
   "ghsa": null,
   "related_cves": [],
   "disclosure": "Planned: GitHub private vulnerability reporting (SECURITY.md). Not sent yet.",
-  "status": "Open — code-verified, report prepared, vendor not contacted.",
+  "status": "Open \u2014 code-verified and reproduced at module level; vendor not contacted.",
   "notes": [
-    "The audit host cannot run Skyvern; pocs/lan_cdp_probe.py has not been executed against a live server.",
+    "Runtime: the unmodified unified_server.py was run with a stand-in Chrome; no-key LAN access to /json/list and /devtools worked, with api_key set the same request returned 401. See evidence/poc_run.log.",
+    "The full `skyvern browser serve` command was not run, and no real cookie jar was read.",
     "CWE-1327 is Bind to an Unintended IP Address; CWE-942 is a permissive cross-domain policy."
   ],
   "files": {
     "readme": "README.md",
-    "reports": ["cve-submission/report.md"],
-    "status_records": ["disclosure/contact-log.md"],
-    "poc": ["pocs/"],
-    "evidence": ["evidence/"],
-    "submission": ["cve-submission/"],
-    "disclosure": ["disclosure/"],
-    "checksums": ["SHA256SUMS.txt", "evidence/SHA256SUMS.txt"]
+    "reports": [
+      "cve-submission/report.md"
+    ],
+    "status_records": [
+      "disclosure/contact-log.md"
+    ],
+    "poc": [
+      "pocs/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "cve-submission/"
+    ],
+    "disclosure": [
+      "disclosure/"
+    ],
+    "checksums": [
+      "SHA256SUMS.txt",
+      "evidence/SHA256SUMS.txt"
+    ]
   }
 }

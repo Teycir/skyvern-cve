@@ -22,6 +22,9 @@ FAIL=0
 echo "== static: $SRC"
 python3 "$HERE/pocs/check_source.py" "$SRC" || FAIL=1
 
+echo "== runtime: real module, stand-in Chrome"
+python3 "$HERE/pocs/repro_bind_auth.py" "$SRC" || FAIL=1
+
 if [ -n "$HOST" ]; then
   echo "== live: $HOST:9222"
   python3 "$HERE/pocs/lan_cdp_probe.py" "$HOST" 9222 || FAIL=1
