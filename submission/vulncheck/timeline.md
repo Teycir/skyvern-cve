@@ -9,6 +9,7 @@
 | 2026-12-13 | Auth control on real CLI: `--api-key` → 401 without/wrong key, 200 correct, WS upgrade rejected — `evidence/poc_run_keyed.log` |
 | 2026-12-13 | V3 review corrections applied; report repo made public — https://github.com/Teycir/skyvern-cve |
 | 2026-12-13 | CVE assignment requested from VulnCheck — submission `b8d308a8-608a-4bd7-b5e8-510924c5e3a2` |
+| 2026-12-13 | GHSA `GHSA-6mqg-wvrj-m6jg`: severity set to `high` via API after GitHub flagged "required information missing"; CVSS/CWE remain in the description body (reporter API cannot set structured fields) |
 | — | Vendor acknowledgement — pending |
 | — | CVE ID issued — pending |
 

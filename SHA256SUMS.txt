@@ -2,7 +2,7 @@ ba7b159a94c269e0ecb7da5814699c7e35d80c625bcd3d08f712ad7a905703b4  ./advisory.jso
 fcec2c1e5625d5ba9ddab3e03698a1428eed9c7005da8d00bf405202569a5ebe  ./cve-submission/advisory.md
 150aae2581d83f0a188955cdb7f62bf6221dcc64cdf9a05bc37b5fb2edc8167e  ./cve-submission/attack-path-simple.md
 85e6548b6394401506e60ef94980e37ee28e358f34af14da019c56a7ef8246cd  ./cve-submission/report.md
-f678a82be0fe9c676ed7210fe537f36dc57a2e84a5a97b50971b9a8ce2b22006  ./disclosure/contact-log.md
+7f097601888b6e7a01df8b230a672e1ea57eb0625aa04e7a91c9a0f5ee57ec74  ./disclosure/contact-log.md
 52272e2241516b3aa0093f21b2af86a0de9477da7063d6ff3e8957930343a83b  ./evidence/environment.txt
 020026bbe38335dab838d6867bfd1378b1543d8efc5fc042662794729f05fbe8  ./evidence/poc_run_keyed.log
 4b6ab0c4ae6bccb0605df31fc955ab33240260e5ed443f9e28af955528d401fe  ./evidence/poc_run.log
@@ -23,5 +23,5 @@ cb49ad4199a6122579c67bc4c0122889a46fb9072b73debb95984586ed5033d5  ./pocs/rebind.
 8e68dd1eee71ffa7198b1cd3fd5b525cd5b45d8f5b14d09c770d550b4daabecc  ./submission/vulncheck/details-SKY-CDP-01.md
 2909ae9993daec0d9d403fd815e6f8f1a7de7430f6edbea2ed2b87733a73a959  ./submission/vulncheck/form-answers.md
 6302298e1d3c5c8dd56661f6997f7b6a094bf9ed92beb2a992a9abcb62e59dc3  ./submission/vulncheck/README.md
-b270c14c3df3bee55a0c1919516108184835a157eb9bbd270431f0a1ef8e795a  ./submission/vulncheck/SHA256SUMS
-c527fe950757ab1602b60dfb76de13c560b527f0dea7c3c852604e5c5396ae35  ./submission/vulncheck/timeline.md
+0841862e8392a8ae8af676f7e8b2de4476afb7bfa59ff7a71624da8b44f0df7b  ./submission/vulncheck/SHA256SUMS
+f51495d28a8d1cbad666080b5f3122dc5cc3efe0353f5787073ff6a74c837d23  ./submission/vulncheck/timeline.md

@@ -8,7 +8,7 @@ email is published in the repository.
 | # | Contact | Address | Purpose | Status | Date (UTC) | Reference |
 |---|---------|---------|---------|--------|------------|-----------|
 | 1 | VulnCheck (CVE request) | VulnCheck portal | CVE assignment request: SKY-CDP-01 | sent | 2026-12-13 | Submission ID `b8d308a8-608a-4bd7-b5e8-510924c5e3a2` |
-| 2 | Skyvern GitHub security | `github.com/Skyvern-AI/skyvern/security/advisories/GHSA-6mqg-wvrj-m6jg` | Private advisory: SKY-CDP-01 | sent | 2026-12-12 | GHSA `GHSA-6mqg-wvrj-m6jg`, state `triage` |
+| 2 | Skyvern GitHub security | `github.com/Skyvern-AI/skyvern/security/advisories/GHSA-6mqg-wvrj-m6jg` | Private advisory: SKY-CDP-01 | sent | 2026-12-12 | GHSA `GHSA-6mqg-wvrj-m6jg`, state `triage`, severity `high` (set 2026-12-13) |
 | 3 | — | — | Vendor acknowledgement | — | — | — |
 
 ## Sent package
