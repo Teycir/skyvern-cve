@@ -1,7 +1,7 @@
 {
   "schema": "cve-repo-advisory/1",
   "repo": null,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "source_of_truth": "This pack's own files. Null means not recorded here; never infer or invent values.",
   "title": "skyvern browser serve: CDP proxy bound to 0.0.0.0 with optional auth (SKY-CDP-01)",
   "product": {
@@ -9,12 +9,15 @@
     "upstream": "https://github.com/Skyvern-AI/skyvern",
     "path": "skyvern/cli/core/unified_server.py"
   },
-  "summary": "`skyvern browser serve` binds an HTTP/WebSocket Chrome DevTools Protocol proxy to 0.0.0.0:9222. The x-api-key check runs only when --api-key was given, and the CLI prints http://127.0.0.1:9222. A host on the same network can list targets and open /devtools/... with no credential, then read cookies and drive signed-in sessions; --use-local-profile copies the user's cookies and saved passwords in. The proxy also has no Host or Origin check, so DNS rebinding reaches it from a web page.",
-  "affected": "skyvern main @ 8527dea (2026-12-12); earlier releases shipping cli/core/unified_server.py not checked tag by tag",
-  "fix_status": "No fix recorded as of 2026-12-12.",
+  "summary": "`skyvern browser serve` binds an HTTP/WebSocket CDP proxy to 0.0.0.0:9222. The x-api-key check runs only when --api-key was given, and the CLI prints http://127.0.0.1:9222. A host on the same network can list targets and open /devtools/... with no credential, then read cookies and drive signed-in sessions. With --use-local-profile the selective copy includes Chrome's Login Data file. A DNS-rebinding path is possible in principle but untested and excluded from the score.",
+  "affected": "skyvern @ 8527dea885499bfc6022639c449423349c804cbe (2026-12-12); earlier releases shipping cli/core/unified_server.py not checked tag by tag",
+  "fix_status": "No fix recorded as of 2026-12-13.",
   "cwe": [
-    "CWE-1327",
     "CWE-306",
+    "CWE-1327",
+    "CWE-284"
+  ],
+  "cwe_secondary": [
     "CWE-346",
     "CWE-942"
   ],
@@ -27,14 +30,13 @@
       "cvss_score": 8.8,
       "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
       "cwe": [
-        "CWE-1327",
         "CWE-306",
-        "CWE-346",
-        "CWE-942"
+        "CWE-1327",
+        "CWE-284"
       ],
       "cve": null,
-      "status": "Confirmed in source and reproduced at module level; not yet reported",
-      "note": "9.6 if the DNS-rebinding path counts as AV:N with UI:R. Static finding; server not started."
+      "status": "Confirmed and reproduced with the real CLI and Chrome (same host, LAN address); not yet reported",
+      "note": "DNS rebinding is a secondary hypothesis and is not scored. The runtime client ran on the same host over its LAN address; no second machine and no real Chrome were used."
     }
   ],
   "cve": {
@@ -44,11 +46,12 @@
   "ghsa": null,
   "related_cves": [],
   "disclosure": "Planned: GitHub private vulnerability reporting (SECURITY.md). Not sent yet.",
-  "status": "Open \u2014 code-verified and reproduced at module level; vendor not contacted.",
+  "status": "CVE-ready pending a second-machine run; vendor not contacted.",
   "notes": [
-    "Runtime: the unmodified unified_server.py was run with a stand-in Chrome; no-key LAN access to /json/list and /devtools worked, with api_key set the same request returned 401. See evidence/poc_run.log.",
-    "The full `skyvern browser serve` command was not run, and no real cookie jar was read.",
-    "CWE-1327 is Bind to an Unintended IP Address; CWE-942 is a permissive cross-domain policy."
+    "Real run: skyvern 1.0.58 + Chromium 158.0.8127.88, no --api-key; proxy on 0.0.0.0:9555, CDP on 127.0.0.1:10555; test cookie read and page navigation worked from the LAN address. See evidence/poc_run_real.log.",
+    "The selective profile copy takes the whole profile folder except a cache denylist (browser_launcher.py:124-140), so Login Data is copied; whether a saved password is usable depends on the OS key store, which was not tested.",
+    "CWE-346 and CWE-942 apply only to the untested rebinding hypothesis.",
+    "No novelty claim: exposing CDP is a known class; the claim is that Skyvern's own proxy publishes it on every interface with auth off by default."
   ],
   "files": {
     "readme": "README.md",

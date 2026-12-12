@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """SKY-CDP-01 static check.
 
-Exits 0 only if the checkout still has the three properties that make the
-finding: the all-interface bind, the optional API key, and the loopback URL
-that the CLI prints.
+Exits 0 only if the checkout still has the properties that make the finding:
+the all-interface bind, the optional API key, the CLI wiring that passes it
+through, the loopback URL printed to the user, and the open proxy path.
 
 Usage: check_source.py /path/to/skyvern
 """
@@ -13,6 +13,8 @@ from __future__ import annotations
 import pathlib
 import re
 import sys
+
+TOTAL = 8
 
 
 def fail(msg: str) -> None:
@@ -93,7 +95,17 @@ def main() -> int:
         fail("devtools proxy path handling changed")
         failures += 1
 
-    print(f"RESULT: {7 - failures}/7 checks show SKY-CDP-01")
+    # 8. The CLI really hands that optional key to the server it starts.
+    if re.search(
+        r"UnifiedServerConfig\(\s*\n\s*port=port,\s*\n\s*chrome_cdp_port=chrome_internal_port,\s*\n\s*api_key=api_key,",
+        c,
+    ):
+        ok("serve passes api_key into UnifiedServerConfig (key flows from the flag)")
+    else:
+        fail("UnifiedServerConfig no longer receives api_key=api_key")
+        failures += 1
+
+    print(f"RESULT: {TOTAL - failures}/{TOTAL} checks show SKY-CDP-01")
     return 0 if failures == 0 else 1
 
 

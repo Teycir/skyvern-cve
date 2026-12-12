@@ -1,21 +1,23 @@
-Target: Skyvern-AI/skyvern (main)
-Commit: 8527dea885499bfc6022639c449423349c804cbe
+Target: Skyvern-AI/skyvern (CLI browser serve)
+Commit: 8527dea885499bfc6022639c449423349c804cbe (full hash, pinned)
 Commit date: 2026-12-12
-Clone depth: 1 (shallow)
 Audit host: Linux 6.14.0-37-generic x86_64
-Skyvern not installed on the audit host: no server run, no request sent to Skyvern.
-Scope: static source read of the CLI serve command, its unified server and the docs.
+Scope: source read of the serve command, unified server and docs; module-level runtime proof; real CLI + Chromium run.
 
 Proof the bind is a literal:
 37:        self._site: web.TCPSite | None = None
 82:        self._site = web.TCPSite(self._runner, "0.0.0.0", self.config.port)
 
 Proof the key is optional in the CLI:
-1976:    if tunnel and api_key is None:
-1980:    if tunnel:
 1981:        api_key = _require_tunnel_api_key(api_key)
-2062:    if tunnel and json_output:
 2237:    tunnel_api_key = _require_tunnel_api_key(api_key)
 
-Proof there is no --host option on serve:
+Proof the key reaches the server:
+2095:            api_key=api_key,
+2125:                api_key=api_key,
+
+Count of 'host' in the serve signature (0 = no --host option):
 0
+
+The runner pins and verifies this commit:
+19:PIN="8527dea885499bfc6022639c449423349c804cbe"
