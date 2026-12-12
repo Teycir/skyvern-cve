@@ -1,8 +1,8 @@
-165b6c146cb94db6a11b0c913bbd08a07054491c1a298743bfd7065c807436a2  ./advisory.json
+8d9a106aad0d4bf1cf403361f33fd6e72ffe07f2969bcbb886ed910d8a92ff64  ./advisory.json
 fcec2c1e5625d5ba9ddab3e03698a1428eed9c7005da8d00bf405202569a5ebe  ./cve-submission/advisory.md
 150aae2581d83f0a188955cdb7f62bf6221dcc64cdf9a05bc37b5fb2edc8167e  ./cve-submission/attack-path-simple.md
 85e6548b6394401506e60ef94980e37ee28e358f34af14da019c56a7ef8246cd  ./cve-submission/report.md
-4fc1c3e5f93d04fdff69aa44a8cf50a92bba5290ac5e5d904db54aa04f5fbd07  ./disclosure/contact-log.md
+b44c907d65d6a89eee1d61974acb0b3277be877410713d1921c9b540b03416dc  ./disclosure/contact-log.md
 52272e2241516b3aa0093f21b2af86a0de9477da7063d6ff3e8957930343a83b  ./evidence/environment.txt
 020026bbe38335dab838d6867bfd1378b1543d8efc5fc042662794729f05fbe8  ./evidence/poc_run_keyed.log
 4b6ab0c4ae6bccb0605df31fc955ab33240260e5ed443f9e28af955528d401fe  ./evidence/poc_run.log
@@ -18,5 +18,5 @@ d95ff7e3d4d1284891aff6c7d2377b2ec8fa057ad23ec3a2231993f9b6d8d618  ./LICENSE
 cb49ad4199a6122579c67bc4c0122889a46fb9072b73debb95984586ed5033d5  ./pocs/rebind.html
 385ffd8582a08d64d3c59b721d79e740f4d7b143864605618bd58c6a558a465c  ./pocs/repro_bind_auth.py
 1cc9f8758bde8276a3fde3a98c4d78fd0900567eb101d111b151abb577d740a0  ./pocs/requirements.txt
-e47be0edc43821e6ec92bfc7b5fbafc3c8e224508c1da1a0b3393e5a7d945329  ./README.md
+a114b6e8acd41a09904f2109821e238a20e525ee0001c517350507978e5c60fe  ./README.md
 8080952945ac6752fbfd643288c9fcf81824ab251c5e51a221b7fe5b2df2ca10  ./reproduce_all.sh

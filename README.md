@@ -71,7 +71,8 @@ For a live `skyvern browser serve` on another machine:
 | 2026-12-13 | Review pass. Rebinding demoted to a secondary hypothesis, CWE list narrowed, `--use-local-profile` claim checked in code, commit pinning fixed in the runner. | [Changes since v1](#changes-since-v1) |
 | 2026-12-13 | Real `skyvern browser serve` (skyvern 1.0.58, Chromium 158, no `--api-key`): LAN read of `/json/list`, CDP upgrade, test cookie read, page navigation. | [`evidence/poc_run_real.log`](evidence/poc_run_real.log) |
 | 2026-12-13 | Auth control on the real CLI: `--api-key` gave 401 without the key and with a wrong key, 200 with the right key, and refused the WebSocket upgrade without it. | [`evidence/poc_run_keyed.log`](evidence/poc_run_keyed.log) |
-| — | Vendor contact | not yet sent |
+| 2026-12-13 | V3 review corrections applied (claims trimmed, CVSS 8.3, WS assertions require 401); pack made public. | this commit |
+| 2026-12-13 | CVE assignment requested from VulnCheck — submission `b8d308a8-608a-4bd7-b5e8-510924c5e3a2`. Vendor advisory not yet sent. | [`disclosure/contact-log.md`](disclosure/contact-log.md) |
 
 ## Vulnerabilities found
 
@@ -328,14 +329,16 @@ The runner:
 | Tested binaries | unmodified `unified_server.py` from `8527dea` with a stand-in Chrome; and the real skyvern 1.0.58 CLI with Chromium 158.0.8127.88 |
 | Scope | Source read of the serve command and server; one pass over the API auth model, streams, artifact signing, SSRF guards and inbound webhooks |
 | Status | Ready for private disclosure; independent second machine untested |
-| Disclosure | Private GitHub advisory prepared; not sent |
+| Disclosure | VulnCheck CVE request sent 2026-12-13 (`b8d308a8-608a-4bd7-b5e8-510924c5e3a2`); vendor advisory not sent |
 
 ## Disclosure status
 
-Not yet reported. `SECURITY.md` names GitHub private vulnerability reporting
+Not yet reported to the vendor. CVE assignment was requested from VulnCheck
+on 2026-12-13 (submission `b8d308a8-608a-4bd7-b5e8-510924c5e3a2`).
+`SECURITY.md` names GitHub private vulnerability reporting
 as the channel, so `cve-submission/advisory.md` goes to
-<https://github.com/Skyvern-AI/skyvern/security/advisories/new>. No CVE was
-requested and no public issue was opened. Novelty is not claimed: exposing a
+<https://github.com/Skyvern-AI/skyvern/security/advisories/new>. A CVE was
+requested via VulnCheck; no public issue was opened. Novelty is not claimed: exposing a
 CDP endpoint is a known class, and this pack claims only that Skyvern's own
 proxy publishes it on every interface with auth off by default.
 
