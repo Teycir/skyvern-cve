@@ -155,7 +155,7 @@ rebinding branch (no LAN access):
 ## Runtime proof
 
 On 2026-12-12 the real module was imported from the checkout and started with
-`api_key=None`, a stand-in Chrome CDP server, and port 19222:
+`api_key=None`, a stand-in Chrome, and ephemeral ports:
 
 ```bash
 ./reproduce_all.sh
@@ -183,7 +183,7 @@ RUNTIME PROOF: the real module serves CDP on the LAN with no credential
 ```
 
 The server's own log line shows the connection arriving on the LAN address:
-`client_host=192.168.1.106:19222`.
+`client_host=192.168.1.106:33333` (port varies per run).
 
 The control run matters: the same code with `api_key="s3cret"` returns 401
 without the header and 200 with it. So the only thing between a LAN peer and
