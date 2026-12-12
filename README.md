@@ -12,8 +12,9 @@ Code-verified against `Skyvern-AI/skyvern` @
 level: the unmodified `skyvern/cli/core/unified_server.py` was executed and
 answered on the machine's LAN address with no credential.
 
-Status: **CVE-ready pending final validation.** The real CLI and a real
-Chromium were run; the remaining gap is a second physical machine.
+Status: **ready for private vendor disclosure.** The real CLI and a real
+Chromium were run with and without `--api-key`; the remaining gap is an
+independent second-machine test, which is not a disclosure blocker.
 
 ## Quick start
 
@@ -23,8 +24,13 @@ git clone https://github.com/Teycir/skyvern-cve.git && cd skyvern-cve
 ```
 
 The runner fetches the pinned commit, checks that `HEAD` matches it, builds a
-virtualenv, runs eight static checks and the runtime proof, and ends with
-`ALL POCS PASSED`.
+virtualenv, runs eight static checks and the module-level runtime proof (real
+`unified_server.py` with a stand-in Chrome), and ends with
+`ALL POCS PASSED`. It does **not** start the real Skyvern CLI or a real
+Chromium — those runs (`evidence/poc_run_real.log`,
+`evidence/poc_run_keyed.log`) need a separately started `skyvern browser
+serve`; `--host`/`--real` probe a live instance, and the keyed auth control
+is run manually as shown under [Auth control with the real CLI](#auth-control-with-the-real-cli).
 
 For a live `skyvern browser serve` on another machine:
 
@@ -71,7 +77,7 @@ For a live `skyvern browser serve` on another machine:
 
 | ID | Vulnerability | Severity | CVSS 3.1 | Status |
 |---|---|---|---|---|
-| SKY-CDP-01 | `skyvern browser serve`: CDP proxy bound to `0.0.0.0:9222`, auth optional, prints `127.0.0.1` | High | 8.8 `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | Confirmed in source and reproduced at module level; not yet reported |
+| SKY-CDP-01 | `skyvern browser serve`: CDP proxy bound to `0.0.0.0:9222`, auth optional, prints `127.0.0.1` | High | 8.3 `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L` | Confirmed in source and reproduced with the real CLI + Chromium; ready for private disclosure, not yet reported |
 
 ## The bug, simply
 
@@ -119,15 +125,9 @@ that experiment only. The LAN exposure stands on its own.
 
 - **Confidentiality:** the cookie jar and storage of the served profile, so
   potential session compromise of websites whose authentication material is
-  accessible through that browser context. With `--use-local-profile`, the
-  selective copy takes the whole profile folder except a cache denylist
-  (`browser_launcher.py:124-140`), so Chrome's `Login Data` file comes with
-  it. Copying that file does not by itself mean the passwords can be
-  decrypted: that depends on the OS key store, which was not tested.
-- **Integrity:** navigation and script execution as the signed-in user, and
+  accessible through that browser context.
+- **Integrity:** JavaScript execution in the browser context, navigation and
   file downloads to the host through CDP.
-- **Blast radius:** this is the browser Skyvern Cloud drives, so the same
-  access reaches the Skyvern account pointed at it.
 - **Exposed users:** anyone who follows the documented quick start on a
   laptop on a shared network, a Docker host with a published port, or a cloud
   VM in a shared VPC.
@@ -141,7 +141,10 @@ that experiment only. The LAN exposure stands on its own.
 
 ## Severity
 
-- **High 8.8** — `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`
+- **High 8.3** — `CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L`
+- `A:L` rather than `A:H`: full browser control is demonstrated, but loss of
+  availability of the Skyvern service itself is not; `Browser.close` ends the
+  Chrome session while the CLI and proxy keep running.
 - Why `AV:A`: the attacker needs a position on the same network.
 - Why `PR:N`: no credential is needed when no key is configured.
 - Why `UI:N`: the victim does nothing beyond starting the documented command.
@@ -268,6 +271,10 @@ AUTH CONTROL: the real CLI --api-key protects both HTTP and the WebSocket upgrad
 | Auth control moved to the real CLI (`--api-key`) | The module control did not prove the flag protects Chromium |
 | Impact reworded to "potential session compromise" | Cookie validity and application protections vary |
 | `advisory.json` notes rewritten | They still said no real Chrome was used |
+| CVSS `A:H` → `A:L` (8.8 → 8.3) | Browser control is proven; loss of Skyvern service availability is not |
+| Cross-tenant (Skyvern Cloud) claim removed | Only the local `browser serve` command was tested |
+| Saved-password (`Login Data`) impact removed from the narrative | Password decryption was never demonstrated |
+| WebSocket rejection now requires HTTP 401 | "Not 101" could pass on an unrelated error |
 
 ## Repo layout
 
@@ -320,7 +327,7 @@ The runner:
 | Generated (UTC) | 2026-12-13 |
 | Tested binaries | unmodified `unified_server.py` from `8527dea` with a stand-in Chrome; and the real skyvern 1.0.58 CLI with Chromium 158.0.8127.88 |
 | Scope | Source read of the serve command and server; one pass over the API auth model, streams, artifact signing, SSRF guards and inbound webhooks |
-| Status | CVE-ready pending final validation: real CLI + real Chrome from a second machine |
+| Status | Ready for private disclosure; independent second machine untested |
 | Disclosure | Private GitHub advisory prepared; not sent |
 
 ## Disclosure status

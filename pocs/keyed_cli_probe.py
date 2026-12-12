@@ -11,9 +11,9 @@ WebSocket upgrade:
   1. GET /json/list, no key        -> 401
   2. GET /json/list, wrong key     -> 401
   3. GET /json/list, correct key   -> 200
-  4. WebSocket upgrade, no key     -> refused (not 101)
+  4. WebSocket upgrade, no key     -> HTTP 401
   5. WebSocket upgrade, right key  -> 101, and a CDP call answers
-  6. WebSocket upgrade, wrong key  -> refused
+  6. WebSocket upgrade, wrong key  -> HTTP 401
 
 Exits 0 only if all six hold.
 
@@ -117,13 +117,13 @@ async def main() -> int:
 
     if target_path:
         line = ws_status(host, port, target_path, None)
-        ok = " 101 " not in line
-        print(("PASS 4: WebSocket, no key -> refused" if ok else f"FAIL 4: no key upgraded: {line}"))
+        ok = " 401 " in line
+        print((f"PASS 4: WebSocket, no key -> {line}" if ok else f"FAIL 4: no key -> {line} (want 401)"))
         failures += 0 if ok else 1
 
         line = ws_status(host, port, target_path, key + "-wrong")
-        ok = " 101 " not in line
-        print(("PASS 5: WebSocket, wrong key -> refused" if ok else f"FAIL 5: wrong key upgraded: {line}"))
+        ok = " 401 " in line
+        print((f"PASS 5: WebSocket, wrong key -> {line}" if ok else f"FAIL 5: wrong key -> {line} (want 401)"))
         failures += 0 if ok else 1
 
         line = ws_status(host, port, target_path, key)

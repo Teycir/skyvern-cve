@@ -9,7 +9,7 @@
     "upstream": "https://github.com/Skyvern-AI/skyvern",
     "path": "skyvern/cli/core/unified_server.py"
   },
-  "summary": "`skyvern browser serve` binds an HTTP/WebSocket CDP proxy to 0.0.0.0:9222. The x-api-key check runs only when --api-key was given, and the CLI prints http://127.0.0.1:9222. A host on the same network can list targets and open /devtools/... with no credential, then read cookies and drive signed-in sessions. With --use-local-profile the selective copy includes Chrome's Login Data file. A DNS-rebinding path is possible in principle but untested and excluded from the score.",
+  "summary": "`skyvern browser serve` binds an HTTP/WebSocket CDP proxy to 0.0.0.0:9222. The x-api-key check runs only when --api-key was given, and the CLI prints http://127.0.0.1:9222. A host on the same network can list targets and open /devtools/... with no credential, then read cookies and drive signed-in sessions. A DNS-rebinding path is possible in principle but untested and excluded from the score.",
   "affected": "skyvern @ 8527dea885499bfc6022639c449423349c804cbe (2026-12-12); earlier releases shipping cli/core/unified_server.py not checked tag by tag",
   "fix_status": "No fix recorded as of 2026-12-13.",
   "cwe": [
@@ -27,8 +27,8 @@
       "title": "skyvern browser serve publishes Chrome CDP on all interfaces with optional authentication",
       "severity": "High",
       "cvss_version": "3.1",
-      "cvss_score": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_score": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
       "cwe": [
         "CWE-306",
         "CWE-1327",
@@ -46,11 +46,12 @@
   "ghsa": null,
   "related_cves": [],
   "disclosure": "Planned: GitHub private vulnerability reporting (SECURITY.md). Not sent yet.",
-  "status": "Near submission-ready: vendor not contacted; independent second machine and real profile-cookie extraction untested.",
+  "status": "Ready for private disclosure; vendor not contacted; independent second machine untested.",
   "notes": [
     "Confirmed: real skyvern 1.0.58 + Chromium 158.0.8127.88, no --api-key; proxy on 0.0.0.0:9555, CDP on 127.0.0.1:10555; /json read, CDP upgrade, test-cookie read and navigation from the LAN address (evidence/poc_run_real.log).",
     "Confirmed: --api-key protects the real CLI: 401 without and with a wrong key, 200 with the right key, WebSocket upgrade refused without it (evidence/poc_run_keyed.log).",
     "Not tested: connectivity from an independent second machine; the client ran on the audit host over its LAN address.",
+    "Scored A:L not A:H: full browser control is demonstrated, but loss of availability of the Skyvern service itself is not (Browser.close ends the Chrome session while the CLI and proxy keep running).",
     "Not tested: extraction of a pre-existing profile cookie (the cookie was created by the probe), and decryption of the copied Login Data file.",
     "The selective profile copy takes the whole profile folder except a cache denylist (browser_launcher.py:124-140), so Login Data is copied; usability of saved passwords depends on the OS key store.",
     "CWE-346 and CWE-942 apply only to the untested rebinding hypothesis.",

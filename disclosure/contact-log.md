@@ -12,8 +12,19 @@ email is published in the repository.
 
 ## Sent package
 
-Nothing sent yet. The package to send is this repository plus
-[`../cve-submission/report.md`](../cve-submission/report.md).
+Nothing sent yet — vendor disclosure is pending. The package to send is this
+repository plus [`../cve-submission/report.md`](../cve-submission/report.md).
+
+## Verification status (2026-12-13)
+
+- Real CLI authentication control (`--api-key`, HTTP + WebSocket): **completed**
+  — [`../evidence/poc_run_keyed.log`](../evidence/poc_run_keyed.log),
+  [`../pocs/keyed_cli_probe.py`](../pocs/keyed_cli_probe.py).
+- Real `browser serve` + real Chromium, unauthenticated CDP: **completed** —
+  [`../evidence/poc_run_real.log`](../evidence/poc_run_real.log).
+- Independent second-machine test: **pending** (client ran on the audit host
+  over its LAN address; not a blocker for private disclosure).
+- Vendor disclosure: **not sent**.
 
 ## Vendor expectations
 
@@ -27,5 +38,6 @@ Nothing sent yet. The package to send is this repository plus
 - [ ] Vendor acknowledgement
 - [ ] Fix release — re-read `unified_server.py` and the serve command, update
       this pack
-- [ ] Runtime probe on a live `browser serve` (LAN host or rebinding page)
+- [ ] Independent second-machine probe (optional; same-host LAN client already
+      proves the off-loopback bind)
 - [ ] Disclosure timing — defer to the vendor; no fixed-day embargo
