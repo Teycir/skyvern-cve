@@ -35,8 +35,8 @@
         "CWE-284"
       ],
       "cve": null,
-      "status": "Confirmed and reproduced with the real CLI and Chrome (same host, LAN address); not yet reported",
-      "note": "DNS rebinding is a secondary hypothesis and is not scored. The runtime client ran on the same host over its LAN address; no second machine and no real Chrome were used."
+      "status": "Confirmed with the real CLI and Chromium: no-key LAN access, CDP upgrade, cookie read and navigation; --api-key returns 401 and refuses the WebSocket upgrade. Same-host LAN client; independent second machine not tested.",
+      "note": "Real CLI and real Chromium: confirmed. LAN-address connectivity: confirmed. Independent second-machine connectivity: not tested. Existing profile-cookie extraction: not tested. --api-key control on the real CLI: confirmed (401 without or with a wrong key; WebSocket upgrade refused). DNS rebinding: secondary, unscored, untested."
     }
   ],
   "cve": {
@@ -46,10 +46,13 @@
   "ghsa": null,
   "related_cves": [],
   "disclosure": "Planned: GitHub private vulnerability reporting (SECURITY.md). Not sent yet.",
-  "status": "CVE-ready pending a second-machine run; vendor not contacted.",
+  "status": "Near submission-ready: vendor not contacted; independent second machine and real profile-cookie extraction untested.",
   "notes": [
-    "Real run: skyvern 1.0.58 + Chromium 158.0.8127.88, no --api-key; proxy on 0.0.0.0:9555, CDP on 127.0.0.1:10555; test cookie read and page navigation worked from the LAN address. See evidence/poc_run_real.log.",
-    "The selective profile copy takes the whole profile folder except a cache denylist (browser_launcher.py:124-140), so Login Data is copied; whether a saved password is usable depends on the OS key store, which was not tested.",
+    "Confirmed: real skyvern 1.0.58 + Chromium 158.0.8127.88, no --api-key; proxy on 0.0.0.0:9555, CDP on 127.0.0.1:10555; /json read, CDP upgrade, test-cookie read and navigation from the LAN address (evidence/poc_run_real.log).",
+    "Confirmed: --api-key protects the real CLI: 401 without and with a wrong key, 200 with the right key, WebSocket upgrade refused without it (evidence/poc_run_keyed.log).",
+    "Not tested: connectivity from an independent second machine; the client ran on the audit host over its LAN address.",
+    "Not tested: extraction of a pre-existing profile cookie (the cookie was created by the probe), and decryption of the copied Login Data file.",
+    "The selective profile copy takes the whole profile folder except a cache denylist (browser_launcher.py:124-140), so Login Data is copied; usability of saved passwords depends on the OS key store.",
     "CWE-346 and CWE-942 apply only to the untested rebinding hypothesis.",
     "No novelty claim: exposing CDP is a known class; the claim is that Skyvern's own proxy publishes it on every interface with auth off by default."
   ],

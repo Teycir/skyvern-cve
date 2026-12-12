@@ -1,0 +1,17 @@
+# Real CLI auth control — SKY-CDP-01
+# 2026-12-13, audit host Linux 6.14.0-37-generic x86_64
+# victim: skyvern 1.0.58, Chromium 158.0.8127.88, `skyvern browser serve --headless --port 9556 --api-key test-secret`
+# client: .venv/bin/python pocs/keyed_cli_probe.py 192.168.1.106 9556 test-secret
+
+PASS 1: /json/list, no key -> 401
+PASS 2: /json/list, wrong key -> 401
+PASS 3: /json/list, correct key -> 200
+PASS 4: WebSocket, no key -> refused
+PASS 5: WebSocket, wrong key -> refused
+PASS 6: WebSocket with the key -> 101 and CDP answers (Chrome/158.0.8127.88)
+RESULT: 0 failure(s)
+AUTH CONTROL: the real CLI --api-key protects both HTTP and the WebSocket upgrade
+
+# Listening sockets while the CLI ran:
+LISTEN 0      128          0.0.0.0:9556       0.0.0.0:*          
+LISTEN 0      10         127.0.0.1:10556      0.0.0.0:*          

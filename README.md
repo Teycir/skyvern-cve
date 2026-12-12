@@ -64,6 +64,7 @@ For a live `skyvern browser serve` on another machine:
 | 2026-12-13 | Runtime proof: the real module served CDP on the LAN address with no key, and returned 401 when a key was set. | [`evidence/poc_run.log`](evidence/poc_run.log) |
 | 2026-12-13 | Review pass. Rebinding demoted to a secondary hypothesis, CWE list narrowed, `--use-local-profile` claim checked in code, commit pinning fixed in the runner. | [Changes since v1](#changes-since-v1) |
 | 2026-12-13 | Real `skyvern browser serve` (skyvern 1.0.58, Chromium 158, no `--api-key`): LAN read of `/json/list`, CDP upgrade, test cookie read, page navigation. | [`evidence/poc_run_real.log`](evidence/poc_run_real.log) |
+| 2026-12-13 | Auth control on the real CLI: `--api-key` gave 401 without the key and with a wrong key, 200 with the right key, and refused the WebSocket upgrade without it. | [`evidence/poc_run_keyed.log`](evidence/poc_run_keyed.log) |
 | — | Vendor contact | not yet sent |
 
 ## Vulnerabilities found
@@ -116,12 +117,13 @@ that experiment only. The LAN exposure stands on its own.
 
 ## Potential harm
 
-- **Confidentiality:** the cookie jar and storage of the served profile. With
-  `--use-local-profile`, the selective copy takes the whole profile folder
-  except a cache denylist (`browser_launcher.py:124-140`), so Chrome's
-  `Login Data` file comes with it; the CLI reference says cookies and saved
-  passwords are copied. Whether a given saved password is usable depends on
-  the OS key store, which was not tested.
+- **Confidentiality:** the cookie jar and storage of the served profile, so
+  potential session compromise of websites whose authentication material is
+  accessible through that browser context. With `--use-local-profile`, the
+  selective copy takes the whole profile folder except a cache denylist
+  (`browser_launcher.py:124-140`), so Chrome's `Login Data` file comes with
+  it. Copying that file does not by itself mean the passwords can be
+  decrypted: that depends on the OS key store, which was not tested.
 - **Integrity:** navigation and script execution as the signed-in user, and
   file downloads to the host through CDP.
 - **Blast radius:** this is the browser Skyvern Cloud drives, so the same
@@ -220,12 +222,36 @@ Limit: the client runs on the same machine and uses its LAN address. That
 proves the proxy is reachable off-loopback and that the served Chrome obeys
 CDP, but it is not a second-machine test.
 
+### Auth control with the real CLI
+
+The same command was then started with a key:
+
+```bash
+skyvern browser serve --headless --port 9556 --api-key test-secret
+.venv/bin/python pocs/keyed_cli_probe.py 192.168.1.106 9556 test-secret
+```
+
+[`evidence/poc_run_keyed.log`](evidence/poc_run_keyed.log):
+
+```text
+PASS 1: /json/list, no key -> 401
+PASS 2: /json/list, wrong key -> 401
+PASS 3: /json/list, correct key -> 200
+PASS 4: WebSocket, no key -> refused
+PASS 5: WebSocket, wrong key -> refused
+PASS 6: WebSocket with the key -> 101 and CDP answers (Chrome/158.0.8127.88)
+AUTH CONTROL: the real CLI --api-key protects both HTTP and the WebSocket upgrade
+```
+
 ## What is not proven
 
 - No second physical or virtual machine was used. The probe connects from this
   host to its own LAN address.
 - The cookie read used a test cookie from the probe's own page, not a real
-  profile cookie or a logged-in site.
+  profile cookie or a logged-in site, so extraction of an existing session was
+  not shown.
+- Whether a copied `Login Data` file can be decrypted on the victim OS was not
+  tested.
 - DNS rebinding was not tested, and is excluded from the severity.
 
 ## Changes since v1
@@ -238,6 +264,10 @@ CDP, but it is not a second-machine test.
 | `reproduce_all.sh` pins and verifies `8527dea885…` | v1 cloned the default branch, which can move |
 | Static check 8 added: CLI passes `api_key` into `UnifiedServerConfig` | Proves the affected command starts the affected server |
 | `--use-local-profile` claim reworded | `Login Data` is copied (cache denylist checked); usability of passwords is untested |
+| Real CLI + real Chrome run added | The module run alone did not prove the command starts it |
+| Auth control moved to the real CLI (`--api-key`) | The module control did not prove the flag protects Chromium |
+| Impact reworded to "potential session compromise" | Cookie validity and application protections vary |
+| `advisory.json` notes rewritten | They still said no real Chrome was used |
 
 ## Repo layout
 
@@ -252,11 +282,14 @@ CDP, but it is not a second-machine test.
 - `pocs/requirements.txt` — aiohttp, httpx, structlog
 - `pocs/lan_cdp_probe.py` — light live probe: no-auth `/json` read and WS upgrade
 - `pocs/real_cli_probe.py` — drives a real `browser serve`: cookie read, navigation
+- `pocs/keyed_cli_probe.py` — auth control against `--api-key`: 401s, refusals, 101
 - `pocs/rebind.html` — untested rebinding page (secondary)
 - `reproduce_all.sh` — pinned fetch, venv, all checks, `ALL POCS PASSED`
 - `evidence/source_snippets.txt` — code with line numbers
 - `evidence/environment.txt` — commit, host, bind proof
 - `evidence/poc_run.log` — runtime proof output
+- `evidence/poc_run_real.log` — real CLI + Chromium run
+- `evidence/poc_run_keyed.log` — auth control with `--api-key`
 - `evidence/SHA256SUMS.txt`, `SHA256SUMS.txt` — integrity manifests
 
 ## Reproduce
