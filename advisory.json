@@ -43,10 +43,10 @@
     "ids": [],
     "status": "CVE assignment requested from VulnCheck 2026-12-13, submission b8d308a8-608a-4bd7-b5e8-510924c5e3a2; no CVE ID issued yet."
   },
-  "ghsa": null,
+  "ghsa": "GHSA-6mqg-wvrj-m6jg",
   "related_cves": [],
-  "disclosure": "VulnCheck CVE request sent 2026-12-13 (submission b8d308a8-608a-4bd7-b5e8-510924c5e3a2). Vendor advisory via GitHub private reporting not sent yet.",
-  "status": "CVE request submitted to VulnCheck; vendor not contacted; independent second machine untested.",
+  "disclosure": "Vendor advisory sent 2026-12-12 via GitHub private reporting (GHSA-6mqg-wvrj-m6jg, triage). VulnCheck CVE request sent 2026-12-13 (submission b8d308a8-608a-4bd7-b5e8-510924c5e3a2).",
+  "status": "Reported to vendor (GHSA triage) and VulnCheck; awaiting acknowledgement; independent second machine untested.",
   "notes": [
     "Confirmed: real skyvern 1.0.58 + Chromium 158.0.8127.88, no --api-key; proxy on 0.0.0.0:9555, CDP on 127.0.0.1:10555; /json read, CDP upgrade, test-cookie read and navigation from the LAN address (evidence/poc_run_real.log).",
     "Confirmed: --api-key protects the real CLI: 401 without and with a wrong key, 200 with the right key, WebSocket upgrade refused without it (evidence/poc_run_keyed.log).",

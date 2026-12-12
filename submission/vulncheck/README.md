@@ -4,7 +4,8 @@ CVE request package for VulnCheck.
 
 - **Submission:** `b8d308a8-608a-4bd7-b5e8-510924c5e3a2`, sent **2026-12-13**
 - **Report repo:** https://github.com/Teycir/skyvern-cve (public)
-- **Status:** awaiting VulnCheck/CNA outcome; vendor advisory not yet sent
+- **Status:** vendor advisory sent (GHSA `GHSA-6mqg-wvrj-m6jg`, triage);
+  awaiting VulnCheck/CNA outcome and vendor acknowledgement
 
 ## Files
 
@@ -15,7 +16,6 @@ CVE request package for VulnCheck.
 
 ## Send gate
 
-Vendor contact (GitHub private advisory per `SECURITY.md`) is still pending.
-If VulnCheck asks about supplier contact, answer honestly: CVE request was
-submitted first; vendor outreach follows. Timing is deferred to the vendor —
-no fixed-day embargo is proposed anywhere.
+Vendor contact is done — GHSA `GHSA-6mqg-wvrj-m6jg` (triage, submitted
+2026-12-12). No acknowledgement window has been stated by the vendor; timing
+is deferred to them — no fixed-day embargo is proposed anywhere.

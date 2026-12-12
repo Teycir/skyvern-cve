@@ -8,15 +8,17 @@ email is published in the repository.
 | # | Contact | Address | Purpose | Status | Date (UTC) | Reference |
 |---|---------|---------|---------|--------|------------|-----------|
 | 1 | VulnCheck (CVE request) | VulnCheck portal | CVE assignment request: SKY-CDP-01 | sent | 2026-12-13 | Submission ID `b8d308a8-608a-4bd7-b5e8-510924c5e3a2` |
-| 2 | Skyvern GitHub security | `github.com/Skyvern-AI/skyvern/security/advisories/new` | Private advisory: SKY-CDP-01 | not sent | — | Advisory text ready: [`../cve-submission/advisory.md`](../cve-submission/advisory.md) |
+| 2 | Skyvern GitHub security | `github.com/Skyvern-AI/skyvern/security/advisories/GHSA-6mqg-wvrj-m6jg` | Private advisory: SKY-CDP-01 | sent | 2026-12-12 | GHSA `GHSA-6mqg-wvrj-m6jg`, state `triage` |
 | 3 | — | — | Vendor acknowledgement | — | — | — |
 
 ## Sent package
 
-Submitted to VulnCheck for CVE assignment on 2026-12-13 — submission ID
-`b8d308a8-608a-4bd7-b5e8-510924c5e3a2`. The vendor advisory has **not** been
-sent yet; per coordinated disclosure the vendor goes first via GitHub private
-reporting ([`../cve-submission/advisory.md`](../cve-submission/advisory.md)).
+Vendor advisory sent via GitHub private vulnerability reporting on
+2026-12-12 (API-submitted) — GHSA `GHSA-6mqg-wvrj-m6jg`, state `triage`:
+<https://github.com/Skyvern-AI/skyvern/security/advisories/GHSA-6mqg-wvrj-m6jg>.
+Body is [`../cve-submission/advisory.md`](../cve-submission/advisory.md).
+CVE request was submitted to VulnCheck first:
+`b8d308a8-608a-4bd7-b5e8-510924c5e3a2` (2026-12-13).
 
 ## Verification status (2026-12-13)
 
@@ -27,8 +29,9 @@ reporting ([`../cve-submission/advisory.md`](../cve-submission/advisory.md)).
   [`../evidence/poc_run_real.log`](../evidence/poc_run_real.log).
 - Independent second-machine test: **pending** (client ran on the audit host
   over its LAN address; not a blocker for private disclosure).
-- Vendor disclosure via GitHub private advisory: **not sent** (VulnCheck CVE
-  request submitted first, 2026-12-13).
+- Vendor disclosure via GitHub private advisory: **sent** 2026-12-12 —
+  GHSA `GHSA-6mqg-wvrj-m6jg` (triage). VulnCheck CVE request sent 2026-12-13
+  (`b8d308a8-608a-4bd7-b5e8-510924c5e3a2`).
 
 ## Vendor expectations
 
@@ -39,7 +42,7 @@ reporting ([`../cve-submission/advisory.md`](../cve-submission/advisory.md)).
 ## Watch items
 
 - [x] VulnCheck CVE request submitted — ID `b8d308a8-608a-4bd7-b5e8-510924c5e3a2`
-- [ ] Submit SKY-CDP-01 to Skyvern privately (GitHub advisory), record the GHSA id here
+- [x] SKY-CDP-01 submitted to Skyvern privately — GHSA `GHSA-6mqg-wvrj-m6jg` (2026-12-12, triage)
 - [ ] Vendor acknowledgement
 - [ ] Fix release — re-read `unified_server.py` and the serve command, update
       this pack

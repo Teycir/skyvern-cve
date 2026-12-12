@@ -15,7 +15,7 @@ Source: <https://vulncheck.com/advisories/report>. Values are ready to paste.
 | Product URL | https://github.com/Skyvern-AI/skyvern |
 | Tested versions | `skyvern` 1.0.58 (PyPI), upstream commit `8527dea885499bfc6022639c449423349c804cbe` (2026-12-12) |
 | Coordinate disclosure | Yes — VulnCheck handles vendor outreach |
-| Already reported to supplier? | No — vendor contact not yet sent; CVE request submitted to VulnCheck first (2026-12-13) |
+| Already reported to supplier? | Yes — GitHub private advisory `GHSA-6mqg-wvrj-m6jg` submitted 2026-12-12 (state `triage`) |
 | Previously requested CVE from MITRE without response | No |
 | Already publicly disclosed? | Yes — the report repo is public: https://github.com/Teycir/skyvern-cve (made public 2026-12-13, before vendor contact) |
 | Generated with AI? | Yes — LLM assistant used for source analysis, PoC drafting and report writing; reporter executed and verified every PoC against the real CLI and Chromium |
@@ -35,12 +35,6 @@ Source: <https://vulncheck.com/advisories/report>. Values are ready to paste.
 
 ## Vendor-contact wording
 
-Vendor has not been contacted yet. When the GitHub private advisory is sent,
-update this file and `timeline.md` with the advisory ID and UTC timestamp,
-then use:
-
-"Reported to the vendor on <UTC timestamp> via GitHub private vulnerability
-reporting (advisory <GHSA-or-draft-id>). Timing is flexible and deferred to
-the vendor's remediation capacity."
-
-Do not claim an elapsed window — none exists yet.
+"Reported to the vendor on 2026-12-12T23:43Z via GitHub private vulnerability
+reporting — GHSA `GHSA-6mqg-wvrj-m6jg` (state `triage`). Timing is flexible
+and deferred to the vendor's remediation capacity."
